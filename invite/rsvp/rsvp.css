@@ -42,3 +42,11 @@
   margin-top: 24px;
 }
 .confirmation-actions .button { margin: 0; }
+
+.guest-invitation { color: var(--leaf); font-weight: 600; }
+@media (min-width: 740px) {
+  .filters { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+@media (601px <= width < 740px) {
+  .filters > :last-child { grid-column: 1 / -1; }
+}
