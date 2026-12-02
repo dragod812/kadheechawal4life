@@ -24,7 +24,15 @@ export function invitationLabel(invitation) {
 
 export function selectInvitation() {
   const event = new URLSearchParams(location.search).get('event');
-  if (!Object.hasOwn(plans, event) || event === allDays) return allDays;
+  if (!Object.hasOwn(plans, event) || event === allDays) {
+    document.querySelectorAll('[data-all-events-navigation]').forEach(link => {
+      link.hidden = false;
+    });
+    document.getElementById('rsvp-wordmark').hidden = true;
+    return allDays;
+  }
+
+  document.getElementById('confirmation-done').hidden = false;
 
   const { heading, programme } = plans[event];
   document.getElementById('rsvp-occasion').textContent = heading + ' · The Ummed, Ahmedabad';
@@ -36,17 +44,19 @@ export function selectInvitation() {
   return event;
 }
 
-export function showInvitationConflict(status, savedInvitation) {
+export function showInvitationConflict(status, savedInvitation, currentInvitation) {
+  const message = 'This number already has an RSVP for ' + invitationLabel(savedInvitation) + '.';
+  status.className = 'status error';
+  if (currentInvitation !== allDays) {
+    status.textContent = message + ' To edit your response, use your original RSVP link.';
+    return;
+  }
+
   const url = new URL(location.href);
   url.searchParams.delete('event');
   if (savedInvitation !== allDays) url.searchParams.set('event', savedInvitation);
   const link = document.createElement('a');
   link.href = url.href;
   link.textContent = 'Open that RSVP';
-  status.className = 'status error';
-  status.replaceChildren(
-    'This number already has an RSVP for ' + invitationLabel(savedInvitation) + '. ',
-    link,
-    '.',
-  );
+  status.replaceChildren(message + ' ', link, '.');
 }

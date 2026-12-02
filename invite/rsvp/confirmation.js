@@ -3,6 +3,7 @@ const title = document.getElementById('confirmation-title');
 const message = document.getElementById('confirmation-message');
 
 dialog.querySelector('.confirmation-close').addEventListener('click', () => dialog.close());
+document.getElementById('confirmation-done').addEventListener('click', () => dialog.close());
 document.getElementById('confirmation-edit').addEventListener('click', () => dialog.close());
 
 dialog.addEventListener('close', () => {

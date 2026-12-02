@@ -9,19 +9,20 @@
   <link rel="icon" href="../assets/art/ganesha.webp" type="image/webp">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="rsvp.css?v=confirmation">
-  <script type="module" src="guest-bootstrap.js?v=invitation-plans"></script>
+  <script type="module" src="guest-bootstrap.js?v=saturday-rsvp"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to RSVP</a>
   <header class="site-header">
-    <a class="wordmark" href="/" aria-label="Back to our invitation">K <span>&amp;</span> S</a>
-    <nav aria-label="Wedding navigation"><a href="/">The invitation</a><button id="sign-out" class="quiet" hidden>Sign out</button></nav>
+    <span class="wordmark" id="rsvp-wordmark" aria-label="Kalyani and Sidharth">K <span>&amp;</span> S</span>
+    <a class="wordmark" href="/" aria-label="Back to our invitation" data-all-events-navigation hidden>K <span>&amp;</span> S</a>
+    <nav aria-label="Wedding navigation" data-all-events-navigation hidden><a href="/">The invitation</a><button id="sign-out" class="quiet" hidden>Sign out</button></nav>
   </header>
   <main id="main">
     <div class="page-intro"><p id="rsvp-occasion" class="eyebrow">26–27 February 2027 · The Ummed, Ahmedabad</p><h1>RSVP</h1><p id="rsvp-programme" hidden></p></div>
     <p id="test-banner" class="notice" hidden>Local test environment · No real SMS messages or guest records.</p>
     <div id="status" class="status" role="status" aria-live="polite">Getting things ready…</div>
-    <section id="unavailable" class="card narrow" hidden><h2>We’re getting ready.</h2><p>Online RSVP will open soon. In the meantime, please reach out to Kalyani or Sidharth.</p><a class="button secondary" href="/">Back to the invitation</a></section>
+    <section id="unavailable" class="card narrow" hidden><h2>We’re getting ready.</h2><p>Online RSVP will open soon. In the meantime, please reach out to Kalyani or Sidharth.</p><a class="button secondary" href="/" data-all-events-navigation hidden>Back to the invitation</a></section>
 
     <section id="account">
 
@@ -51,10 +52,11 @@
     <h2 id="confirmation-title" tabindex="-1"></h2>
     <p id="confirmation-message"></p>
     <div class="confirmation-actions">
-      <a class="button" href="/">Back to the invitation</a>
+      <a class="button" href="/" data-all-events-navigation hidden>Back to the invitation</a>
+      <button class="button" id="confirmation-done" type="button" hidden>Done</button>
       <button id="confirmation-edit" class="button secondary" type="button">Edit my response</button>
     </div>
   </dialog>
-  <footer>With love, <span>Kalyani &amp; Sidharth</span><a href="/#our-story">Back to our story</a></footer>
+  <footer>With love, <span>Kalyani &amp; Sidharth</span><a href="/#our-story" data-all-events-navigation hidden>Back to our story</a></footer>
 </body>
 </html>
